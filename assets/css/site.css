@@ -192,7 +192,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 
 /* Chart SVGs live only in the margins beside the text column, so they are
-   shown only when the margin is wide enough (1340px and up, ~100px) and sized to it. */
+   shown from 1200px (a 1280px laptop screen) and sized to the margin, never below 110px. */
 .bg-charts {
   display: none;
   position: fixed;
@@ -200,20 +200,20 @@ a:hover { text-decoration-color: currentColor; }
   z-index: -1;
   pointer-events: none;
 }
-@media (min-width: 1340px) {
+@media (min-width: 1200px) {
   .bg-charts { display: block; left: var(--sidebar); }
 }
 .bg-chart {
   position: absolute;
   /* margin = (viewport − sidebar − text column) / 2, minus breathing room */
-  width: clamp(0px, calc((100vw - var(--sidebar) - var(--wrap)) / 2 - 48px), 260px);
+  width: clamp(110px, calc((100vw - var(--sidebar) - var(--wrap)) / 2 - 24px), 260px);
   height: auto;
   overflow: visible;
 }
-.bg-chart--scatter { left: 24px; top: 12vh; opacity: 0.07; }
-.bg-chart--donut   { left: 24px; bottom: 12vh; opacity: 0.06; }
-.bg-chart--bars    { right: 24px; top: 10vh; opacity: 0.08; }
-.bg-chart--trend   { right: 24px; bottom: 10vh; opacity: 0.07; }
+.bg-chart--scatter { left: 12px; top: 12vh; opacity: 0.07; }
+.bg-chart--donut   { left: 12px; bottom: 12vh; opacity: 0.06; }
+.bg-chart--bars    { right: 12px; top: 10vh; opacity: 0.08; }
+.bg-chart--trend   { right: 12px; bottom: 10vh; opacity: 0.07; }
 
 /* Light theme: the pale page swallows the dark-mode chart colors, so use deeper
    versions and higher opacity. CSS fill/stroke override the SVG attributes. */

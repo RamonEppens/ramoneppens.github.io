@@ -5,3 +5,4 @@ BRIEF.md
 scripts/.cache/
 __pycache__/
 CASE_STUDIES.md
+site_tmp.tgz
