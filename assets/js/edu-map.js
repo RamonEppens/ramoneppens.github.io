@@ -10,10 +10,11 @@
 
   var PLACES = {
     "buenos-aires": { lon: -58.38, lat: -34.6, label: "Buenos Aires", anchor: "start", dx: 5 },
-    "munich": { lon: 11.58, lat: 48.14, label: "Munich", anchor: "end", dx: -5 }
+    "munich": { lon: 11.58, lat: 48.14, label: "Munich", es: "Múnich", anchor: "end", dx: -5 }
     // TODO: New York pin (listed in BRIEF.md) once it is clear which item it marks.
   };
   var NS = "http://www.w3.org/2000/svg";
+  function label(p) { return document.documentElement.lang === "es" && p.es ? p.es : p.label; }
 
   fetch("/assets/img/world-dots.svg")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -31,8 +32,12 @@
         t.setAttribute("class", "pin-label");
         t.setAttribute("x", x + p.dx); t.setAttribute("y", y + 2.4);
         t.setAttribute("text-anchor", p.anchor);
-        t.textContent = p.label;
+        t.textContent = label(p);
         pins[key] = [c, t];
+      });
+
+      document.addEventListener("langchange", function () {
+        Object.keys(pins).forEach(function (key) { pins[key][1].textContent = label(PLACES[key]); });
       });
 
       function set(key, on) {
