@@ -1,0 +1,6 @@
+.claude/
+.DS_Store
+node_modules/
+BRIEF.md
+scripts/.cache/
+__pycache__/

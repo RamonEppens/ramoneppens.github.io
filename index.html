@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramón Eppens · Data analysis portfolio</title>
+  <meta name="description" content="Ramón Eppens works with messy public data and turns it into maps, models and tools people use. Data analyst intern at LA NACION; Data Science at ITBA, graduating December 2026.">
+  <link rel="canonical" href="https://ramoneppens.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ramoneppens.github.io/">
+  <meta property="og:title" content="Ramón Eppens · Data analysis portfolio">
+  <meta property="og:description" content="I work with messy public data and turn it into maps, models and tools people use.">
+  <meta property="og:image" content="https://ramoneppens.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ramón Eppens, over a dot map of New York City made from a sample of NYPD complaints reported in 2025.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="/assets/fonts/public-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/data/hero-points.bin" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/hero-map.js" defer></script>
+  <script src="/assets/js/edu-map.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <canvas class="hero__map" id="hero-map" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <h1>Ramón Eppens</h1>
+      <p class="hero__lede">I work with messy public data and turn it into maps, models and tools people use.</p>
+      <p class="hero__facts">Data analyst intern at LA NACION. Data Science at ITBA, graduating December 2026. Based in Buenos Aires, moving to Europe in 2027.</p>
+      <nav class="hero__links" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="/assets/Ramon_Eppens_CV.pdf">CV (PDF)</a>
+        <a href="https://www.linkedin.com/in/ramon-eppens">LinkedIn</a>
+        <a href="https://github.com/RamonEppens">GitHub</a>
+        <a href="mailto:ramoneppens@gmail.com">Email</a>
+      </nav>
+      <p class="hero__caption" id="hero-caption" hidden>
+        <span class="hero__clock" id="hero-clock" aria-hidden="true">00:00</span>
+        NYPD complaints reported in 2025, by hour<br>
+        Sample of 4,000, <a href="https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i">NYC Open Data</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section" id="projects" aria-labelledby="projects-h">
+      <div class="wrap section__grid section__grid--wide">
+        <h2 id="projects-h">Selected projects</h2>
+        <div class="projects">
+
+          <article class="project">
+            <a class="project__media" href="/projects/nyc-crime-map/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10 (e.g. 1600×1000) -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/nyc-crime-map/">NYC Crime Map</a></h3>
+              <p class="project__context">Personal project, 2026</p>
+              <p class="project__summary">Ten years of NYPD complaint records (about 10M rows, 2016–2025), searchable by address, street, neighborhood or precinct in the browser, with no backend. Citywide totals are within 1% of NYPD CompStat for the seven major felonies in every year.</p>
+              <p class="project__tools">Python, uv, pytest, Parquet, DuckDB-WASM, MapLibre GL, deck.gl</p>
+              <p class="project__links">
+                <a href="/projects/nyc-crime-map/">Case study</a>
+                <a href="https://ramoneppens.github.io/nyc-crime-map/">Live map</a>
+                <a href="https://github.com/RamonEppens/nyc-crime-map">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="/projects/commercial-prioritization/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10. NDA: no distributor name, no client-level data. -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/commercial-prioritization/">Commercial prioritization for a wholesale distributor</a></h3>
+              <p class="project__context">Final thesis, ITBA, 2026. With María Belén Piuma Justo, on real data from a wholesale distributor (under NDA).</p>
+              <p class="project__summary">About 840 clients and five sellers: who should each seller contact first? A 200-client list ranked by margin at risk reached 63.1% of the next month’s lost margin, against 59.4% for ranking by revenue. None of the machine-learning models beat the simple rule.</p>
+              <p class="project__tools">Python, DuckDB, pymc-marketing, LightGBM, implicit, mlxtend</p>
+              <p class="project__links">
+                <a href="/projects/commercial-prioritization/">Case study</a>
+                <!-- TODO: optional public summary link -->
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="/projects/la-nacion/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10 -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/la-nacion/">Data analysis at LA NACION</a></h3>
+              <p class="project__context">Data team, 2026. Credited for data analysis; maps and front end by other team members.</p>
+              <p class="project__summary">Buenos Aires 147 citizen-complaint records assigned block by block, for published pieces on badly parked cars and on garbage complaints by neighborhood.</p>
+              <p class="project__tools">In the role: BigQuery, Python, Google Cloud Storage, LLM classification</p>
+              <p class="project__links">
+                <a href="/projects/la-nacion/">Case study</a>
+                <a href="https://www.lanacion.com.ar/sociedad/autos-mal-estacionados-el-flagelo-recorre-toda-la-ciudad-pero-una-calle-de-palermo-es-la-peor-nid25082026/" hreflang="es">Parked cars (Spanish)</a>
+                <a href="https://www.lanacion.com.ar/sociedad/basura-fijate-como-esta-tu-barrio-las-dos-cuadras-con-mas-reclamos-estan-en-constitucion-a-apenas-nid16102026/" hreflang="es">Garbage (Spanish)</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="/projects/deputies-topics/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10 -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/deputies-topics/">Topic modeling of Argentina’s Chamber of Deputies, 2008–2025</a></h3>
+              <p class="project__context">NLP course, ITBA, 2026. With Gerónimo Fretes and Federico Saroka, equal contribution.</p>
+              <p class="project__summary">392 official session PDFs turned into 75,123 documents (15.9M words) and 24 topics. The pensions topic, for example, rose from 3.20% prevalence in 2008–2011 to 5.51% in 2024–2025.</p>
+              <p class="project__tools">Python, NMF, BERTopic, BGE-M3 embeddings, HDBSCAN</p>
+              <p class="project__links">
+                <a href="/projects/deputies-topics/">Case study</a>
+                <a href="https://github.com/GeronimoFretes/argentine-deputies-discursive-distance">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="/projects/boardgame-ratings/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10 -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/boardgame-ratings/">Predicting board-game ratings</a></h3>
+              <p class="project__context">Final exam, ITBA, 2026</p>
+              <p class="project__summary">Built a dataset of 30,752 games from the BoardGameGeek API and predicted ratings with LightGBM. Tuning did not beat a threshold set in advance, so the simpler model stayed. RMSE 0.64 on 2,241 games from 2024–2026, held out until the end.</p>
+              <p class="project__tools">Python, LightGBM, Optuna</p>
+              <p class="project__links">
+                <a href="/projects/boardgame-ratings/">Case study</a>
+                <a href="https://ramoneppens.github.io/Examen-final-AP-Eppens/presentacion/" hreflang="es">Presentation (Spanish)</a>
+                <a href="https://github.com/RamonEppens/Examen-final-AP-Eppens">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__media" href="/projects/nyc-311/" tabindex="-1" aria-hidden="true">
+              <!-- TODO: project image, 16:10 -->
+              <div class="slot"><span class="todo">TODO: project image</span></div>
+            </a>
+            <div>
+              <h3><a href="/projects/nyc-311/">NYC 311: history and trends</a></h3>
+              <p class="project__context">Data storytelling, ITBA. Team of three.</p>
+              <p class="project__summary">40M+ NYC 311 records from 2010–2024, loaded into PostgreSQL and told as a scrolling story: demand over time, borough differences, agency load and closing times, and the break caused by COVID.</p>
+              <p class="project__tools">PostgreSQL, Python, Next.js</p>
+              <p class="project__links">
+                <a href="/projects/nyc-311/">Case study</a>
+                <a href="https://311-covid-dashboard.vercel.app/" hreflang="es">Live site (Spanish)</a>
+                <a href="https://github.com/GeronimoFretes/311-dashboard">Code</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-h">
+      <div class="wrap section__grid">
+        <h2 id="experience-h">Experience</h2>
+        <ol class="entries">
+          <li>
+            <p class="when">May 2026 – present</p>
+            <div>
+              <h3>LA NACION</h3>
+              <p class="role">Data Analyst Intern, data team. Buenos Aires.</p>
+              <ul class="detail">
+                <li>Automated the data export (BigQuery to Python to Google Cloud Storage), turning a multi-step manual update into one run.</li>
+                <li>Documented a taxonomy for 2,000+ inconsistent service categories (966 types, 95.6% of volume), with LLM-based classification and a flag for new types.</li>
+                <li>Found and fixed a coordinate-projection error affecting about 221,000 records before publication; validated to a 4 m median error against an independent source.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="when">Mar – Jul 2025</p>
+            <div>
+              <h3>ITBA</h3>
+              <p class="role">Teaching Assistant, Data Management. Relational modeling, normalization and SQL, for cohorts of 45.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Aug – Dec 2023</p>
+            <div>
+              <h3>ITBA</h3>
+              <p class="role">Teaching Assistant, Utilities in Computing. Excel and SQL labs, 25 students.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="also" aria-labelledby="also-h">
+      <div class="wrap section__grid">
+        <h2 id="also-h">Also built</h2>
+        <ul class="also">
+          <li>
+            <h3>Ámbar Recoleta</h3>
+            <p class="muted">Full-stack bilingual site for a Buenos Aires bar (ITBA, 2026). Next.js 16, TypeScript, Supabase (Postgres, row-level security, auth), Mercado Pago Checkout Pro with signed webhooks, Vitest and PGlite tests, GitHub Actions, Lighthouse CI.</p>
+            <p class="links">
+              <a href="https://ambar-recoleta.vercel.app">Live site</a>
+              <a href="https://github.com/RamonEppens/ambar-recoleta">Code</a>
+            </p>
+          </li>
+          <li>
+            <h3>Kaggle: track popularity</h3>
+            <p class="muted">ITBA class competition, 2026. 3rd on the public leaderboard, 4th on the private one. LightGBM, out-of-fold target encoding, iterative pseudo-labeling.</p>
+            <p class="links">
+              <a href="https://github.com/RamonEppens/Entrega-Kaggle-ap2026q1---Eppens">Code</a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="wrap section__grid">
+        <h2 id="skills-h">Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Analysis and SQL</dt>
+            <dd>SQL, BigQuery, PostgreSQL, SQL Server, DuckDB, pandas, statistics</dd>
+          </div>
+          <div>
+            <dt>Pipelines</dt>
+            <dd>Python, GeoPandas, Google Cloud Storage, REST APIs, Git, pytest, uv</dd>
+          </div>
+          <div>
+            <dt>Modeling and NLP</dt>
+            <dd>scikit-learn, LightGBM, NMF, BERTopic, Sentence Transformers, LLM classification, backtesting</dd>
+          </div>
+          <div>
+            <dt>Visualization and web</dt>
+            <dd>Tableau, Power BI, D3.js, MapLibre, deck.gl, Next.js, HTML/CSS/JS</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Spanish (native), English (C1, Cambridge CAE)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-h">
+      <div class="wrap section__grid">
+        <h2 id="education-h">Education</h2>
+        <div class="edu">
+          <ol class="entries">
+            <li data-place="buenos-aires">
+              <p class="when">Expected Dec 2026</p>
+              <div>
+                <h3>ITBA (Instituto Tecnológico de Buenos Aires)</h3>
+                <p class="role">Licenciatura en Ciencia de Datos (Data Science / Analytics). Buenos Aires.</p>
+              </div>
+            </li>
+            <li data-place="munich">
+              <p class="when">Oct 2025 – Mar 2026</p>
+              <div>
+                <h3>Technical University of Munich (TUM)</h3>
+                <p class="role">Exchange semester. Munich.</p>
+              </div>
+            </li>
+          </ol>
+          <!-- Decorative; filled by edu-map.js. Content stays in the list.
+               TODO: brief lists a New York pin too, but no education item is in New York. Confirm what it should mark. -->
+          <figure class="edu-map" id="edu-map" aria-hidden="true"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-h">
+      <div class="wrap section__grid">
+        <h2 id="contact-h">Contact</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:ramoneppens@gmail.com">ramoneppens@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ramon-eppens">LinkedIn</a></li>
+          <li><a href="https://github.com/RamonEppens">GitHub</a></li>
+          <li>
+            <a href="/assets/Ramon_Eppens_CV.pdf">CV (PDF)</a>
+            <span class="muted">(<a href="/assets/Ramon_Eppens_CV_ES.pdf" hreflang="es">also in Spanish</a>)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Map at the top: a random sample of 4,000 NYPD complaints reported in 2025, from <a href="https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i">NYC Open Data</a>. Complaints are reports, not confirmed crimes. Plain HTML, CSS and JavaScript. No tracking.</p>
+    </div>
+  </footer>
+</body>
+</html>
