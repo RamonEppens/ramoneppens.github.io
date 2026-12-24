@@ -2,7 +2,7 @@
   "use strict";
   var K = window.Kit, D = document, $ = function (s, r) { return (r || D).querySelector(s); }, $$ = function (s) { return [].slice.call(D.querySelectorAll(s)); };
   var canvas = $("canvas.stage"), body = D.body, root = D.documentElement, wide = function () { return innerWidth > 860; };
-  if (!K || !canvas) return;
+  if (!K || !canvas) return; root.classList.add("js-ready");
   function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function lum(c) { var l = c.map(function (v) { v /= 255; return v < .04 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; }
   function ink(a, b, bg) { var L = lum(bg), r = function (h) { var l = lum(hex(h)); return (Math.max(l, L) + .05) / (Math.min(l, L) + .05); }; return r(b) >= r(a) ? b : a; }      // whichever text color reads better on the color of this moment
@@ -90,12 +90,12 @@
   /* One project, and contact */
   var v = $(".view"), sy = function () { if (v && !wide()) root.style.setProperty("--sy", v.getBoundingClientRect().top + scrollY + "px"); }; sy(); addEventListener("resize", sy); if (D.fonts) D.fonts.ready.then(sy);
   var form = canvas.dataset.form, from = D.referrer.indexOf("/projects/") > -1 && form !== "hola", bars = $$(".chart");
-  var one = K.Stage(canvas, { card: card, words: words, tags: tags, mess: !K.reduce && !from, zone: $(".view") || D, loose: function (W, H) { if (!wide()) return [0, 0, W, H]; var q = right(); return [q.x + W * .02, H * .12, q.w - W * .04, form === "hola" ? H * .4 : H * .72]; }, box: function (W, H) {
+  var one = K.Stage(canvas, { card: card, words: words, tags: tags, mess: !K.reduce && !from, zone: $(".view") || D, loose: function (W, H) { if (!wide()) return [0, 0, W, H]; var q = right(); return [q.x + W * .02, H * .12, q.w - W * .04, form === "hola" || form === "r" ? H * .4 : H * .6]; }, box: function (W, H) {
     if (!wide()) return [10, 6, W - 20, H - 12];
-    var q = right(); return form === "hola" ? [q.x + W * .02, H * .13, q.w - W * .05, $(".clist").getBoundingClientRect().top + scrollY - H * .16] : [q.x + W * .01, H * .135, q.w - W * .035, room(".cap p", H, scrollY)];
+    var q = right(); return form === "r" ? [q.x + W * .02, H * .15, q.w - W * .06, H * .58] : form === "hola" ? [q.x + W * .02, H * .13, q.w - W * .05, $(".clist").getBoundingClientRect().top + scrollY - H * .16] : [q.x + W * .01, H * .135, q.w - W * .035, room(".cap p", H, scrollY)];
   } });
   if (one) { one.set(form); K.load(form, function () { setTimeout(function () { one.scatter(false); }, 350); setTimeout(function () { one.wave(0, 0, .8); }, from ? 500 : 2700); }); }
-  if (one && form !== "hola") {
+  if (one && v) {
     canvas.tabIndex = 0; layer.removeAttribute("aria-hidden"); card.setAttribute("role", "status");
     canvas.addEventListener("keydown", function (e) { var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { e.preventDefault(); one.step(k[0], k[1]); } else if (e.key === "Escape") one.release(); });
     canvas.addEventListener("blur", one.release);
@@ -104,6 +104,18 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -15% 0px" });
     bars.forEach(function (f) { if (f.getBoundingClientRect().top > innerHeight) { f.classList.add("pre"); io.observe(f); } });
   }
+  /* The story: the arrow takes you there, the white line fills as you read, and the logo stands in for the name once it is gone */
+  var story = $(".story");
+  if (story) {
+    var line = D.createElement("i"); line.className = "read"; line.setAttribute("aria-hidden", "true"); $(".left").appendChild(line);
+    var onScroll = function () {
+      var y = scrollY, end = $(".nextp").offsetTop + ($(".right").offsetTop || 0) - innerHeight * .55; root.style.setProperty("--read", Math.max(0, Math.min(1, y / Math.max(1, end))).toFixed(4));
+      body.classList.toggle("reading", y > innerHeight * .12); body.classList.toggle("past", y > innerHeight * .55);
+    };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+    $(".peek").addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: story.getBoundingClientRect().top + scrollY - (wide() ? 0 : 62), behavior: K.reduce ? "auto" : "smooth" }); });
+  }
+
   /* The flat map of New York: the circle and the chart follow the pointer */
   var cm = $(".cm");
   if (cm) {
